@@ -19,7 +19,7 @@ from Utilities import velocity_usage as vu
 ROOT_DATASET_FOLDER     = "../GradSimulations_TestSpeedUp_OOD/Test_SphGrain_256_256_256/"
 RESULTS_DIR             = "../TestSpeedUp_Simulations_OOD/SphGrain_256_256_256/"
 shape                   = (256, 256, 256)
-nproc                   = (1,1,1)
+nproc                   = (1,1,4)
 n_samples               = None
 shuffle                 = False
 

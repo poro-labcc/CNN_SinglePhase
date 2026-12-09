@@ -30,14 +30,14 @@ main_folders = {
 }
 """
 
-#"""
+"""
 file            = "SpeedUp_OOD_T"
 main_folders = {
     "Doddington 120³\n(OOD)": "../TestSpeedUp_Simulations_OOD/IC_Doddington_120_120_120/",
     "Ketton 120³\n(OOD)": "../TestSpeedUp_Simulations_OOD/IC_Ketton_120_120_120/",
     "Estaillades 120³\n(OOD)": "../TestSpeedUp_Simulations_OOD/IC_Estaillades_120_120_120/",
 }
-#"""
+"""
 
 """
 file            = "SpeedUp_OOD_TD"
@@ -47,6 +47,11 @@ main_folders = {
     "Estaillades 256³\n(OOD)": "../TestSpeedUp_Simulations_OOD/IC_Estaillades_256_256_256/",
 }
 """
+
+file            = "SpeedUp_OOD_D"
+main_folders = {
+    "Poros esféricos 256³\n(OOD)": "../TestSpeedUp_Simulations_OOD/SphGrain_256_256_256/",
+}
 
 # ---------------------------------------------------------
 # Convergence Analysis Settings
