@@ -43,6 +43,37 @@ def Calculate_PaddingSame(input_size, kernel_size, stride, dilation=1):
 #************ MODEL BLOCKS: Tensor Modification    ***#
 #######################################################
 
+# Uses a model that predicts Ux to predict Uy based on rotation
+class Ux2Uy(nn.Module):
+    def __init__(self, model_ux):
+        super().__init__()
+        self.model = model_ux
+        
+    def forward(self, x):
+        # Good practice: don't overwrite the input argument 'x'
+        x_rot = torch.rot90(x, k= 1, dims=(3, 4))
+        y_rot = self.model(x_rot)
+        y     = torch.rot90(y_rot, k=-1, dims=(3, 4))
+        return y
+    
+    def predict(self, x): 
+        with torch.no_grad():
+            # Use a new variable for the rotated input
+            x_rot = torch.rot90(x, k= 1, dims=(3, 4))
+            
+            # Predict in rotated space
+            out_rot = self.model.predict(x_rot)
+            
+            # Rotate output back to original space
+            out = torch.rot90(out_rot, k=-1, dims=(3, 4))
+            
+            
+            # Create mask using un-rotated 'x'
+            mask = (x > 0).to(torch.float32) 
+            mask = mask.expand(-1, out.shape[1], -1, -1, -1)
+        
+            return out * mask
+    
 class ChannelWiseMult(nn.Module):
     def forward(self, x):
         return torch.prod(x, dim=1, keepdim=True)

@@ -573,12 +573,17 @@ mpirun -np {n_proc} lbpm_permeability_simulator simulation.db
     
 
 def danny_normalization_vel(vel, void_mask, tau=1.5, Re=0.1):
-    
     visc    = (tau-0.5)/3
     force   = force_calculation(void_mask, tau=tau, Re=Re)
     perm_est= (0.65*np.max(distance_transform_edt(void_mask).astype("float32")))**2 / 5
-    
     return vel*visc / (force*perm_est)
+
+def danny_denormalization_vel(vel, void_mask, tau=1.5, Re=0.1):
+    visc    = (tau-0.5)/3
+    force   = force_calculation(void_mask, tau=tau, Re=Re)
+    perm_est= (0.65*np.max(distance_transform_edt(void_mask).astype("float32")))**2 / 5
+    vel_denorm = vel * force * perm_est  / visc 
+    return vel_denorm
 
 def silveira_normalization_vel(vel, void_mask, tau=1.5, Re=0.1):
     visc    = (tau-0.5)/3
@@ -590,22 +595,27 @@ def silveira_normalization_vel(vel, void_mask, tau=1.5, Re=0.1):
     
     return vel_norm
     
-
 def silveira_normalization_pres(pressure, void_mask, tau=1.5, Re=0.1):
     
     delta_p     = pressure_calculation(void_mask, tau=tau, Re=Re)
-    p_mean      = (2+3*delta_p)/6
+    p_mean      = (2-3*delta_p)/6
     delta_p_new = 0.2
-    p_mean_new  = 0.15
+    p_mean_new  = 1.0
     pr_norm     = ((pressure -p_mean)/delta_p)*delta_p_new + p_mean_new  
     return pr_norm
             
+def silveira_denormalization_pres(pressure, void_mask, tau=1.5, Re=0.1):
+    
+    delta_p     = pressure_calculation(void_mask, tau=tau, Re=Re)
+    p_mean      = (2-3*delta_p)/6
+    delta_p_new = 0.2
+    p_mean_new  = 1.0
+    pr_denorm   = (pressure-p_mean_new)/delta_p_new + p_mean
+    return pr_denorm
 
+    
 def order_ceil(value: float) -> float: 
-    """ 
-    Round up to the nearest power of 10 (ceil-like behavior). 
-    Ex: 6.0 -> 10.0, 0.034 -> 0.1, 15.0 -> 100.0, 10.0 -> 10.0
-    """ 
+
     if value <= 0: return 0.0
     log_value = np.log10(value) 
     exponent = math.ceil(log_value) 
