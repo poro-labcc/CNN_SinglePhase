@@ -30,14 +30,14 @@ main_folders = {
 }
 """
 
-"""
+#"""
 file            = "SpeedUp_OOD_T"
 main_folders = {
     "Doddington 120³\n(OOD)": "../TestSpeedUp_Simulations_OOD/IC_Doddington_120_120_120/",
     "Ketton 120³\n(OOD)": "../TestSpeedUp_Simulations_OOD/IC_Ketton_120_120_120/",
     "Estaillades 120³\n(OOD)": "../TestSpeedUp_Simulations_OOD/IC_Estaillades_120_120_120/",
 }
-"""
+#"""
 
 """
 file            = "SpeedUp_OOD_TD"
@@ -48,11 +48,12 @@ main_folders = {
 }
 """
 
+"""
 file            = "SpeedUp_OOD_D"
 main_folders = {
-    "Poros esféricos 256³\n(OOD)": "../TestSpeedUp_Simulations_OOD/SphGrain_256_256_256/",
+    "Grãos esféricos 256³\n(OOD)": "../TestSpeedUp_Simulations_OOD/SphGrain_256_256_256/",
 }
-
+"""
 # ---------------------------------------------------------
 # Convergence Analysis Settings
 # ---------------------------------------------------------
@@ -446,7 +447,8 @@ for dataset_name, dataset_path in main_folders.items():
 
         
         # 3. The reference simulation must be long enough to not be influenced by the time interval of analysis
-        is_long_enough              =  (ts_reference > min_permeability_points*analysis_interval) or (ts_started > min_permeability_points*analysis_interval) if pd.notna(ts_reference) else False
+        min_ts = min_permeability_points*analysis_interval
+        is_long_enough              =  (ts_reference > min_ts) or (ts_started > min_ts) if pd.notna(ts_reference) else False
         
         expected_total_steps        = totaL_timesteps/analysis_interval - 1
         is_complete                 = (len(k_array_grad) >= expected_total_steps) and (len(k_array_nn) >= expected_total_steps)

@@ -16,9 +16,9 @@ from Utilities import velocity_usage as vu
 # ==============================================================================
 # CONFIGURATION
 # ==============================================================================
-ROOT_DATASET_FOLDER     = "../GradSimulations_TestSpeedUp_OOD/Test_SphGrain_256_256_256/"
-RESULTS_DIR             = "../TestSpeedUp_Simulations_OOD/SphGrain_256_256_256/"
-shape                   = (256, 256, 256)
+ROOT_DATASET_FOLDER     = "../GradSimulations_TestSpeedUp_OOD/IC_Doddington/Samples_120_120_120/"
+RESULTS_DIR             = "../TestSpeedUp_Simulations_OOD/IC_Doddington_120_120_120/"
+shape                   = (120, 120, 120)
 nproc                   = (1,1,4)
 n_samples               = None
 shuffle                 = False
@@ -26,8 +26,8 @@ shuffle                 = False
 # Base Output Directory
 visualization_interval  = 1000000000
 tolerance               = -1
-analysis_interval       = 200
-timestep_max            = 2000000
+analysis_interval       = 40
+timestep_max            = 500000
 raw_file        = "domain.raw"
 device          = "cpu" # Prediction device
 
@@ -38,7 +38,7 @@ NTASKS          = nproc[0]*nproc[1]*nproc[2]
 
 # A100 usage: the runnes will be created to use gpu node for simulations
 #"""
-mem             = 20 # GB 
+mem             = 5 # GB 
 cpus_per_task   = 6  
 LBPM_VERSION    = "lbpm/gpu/lbpm_fork_parallelinitdebug_7c32db3" 
 PARTITION       = "all_gpu" 

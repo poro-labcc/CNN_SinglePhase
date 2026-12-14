@@ -53,7 +53,7 @@ remove_isolated = False
 dataset_type    = 'test' # 'train', 'valid', 'test'
 
 min_similarity = 65
-
+seed           = 42
 ##########################
 # CREATE SPHERICAL PORES #
 ##########################
@@ -104,7 +104,7 @@ for SPHERES_FILL, MEAN_RADIUS in config_pairs:    # Porosities large enough so t
             if created >= N_SAMPLES: break
             print(f"Attempt to create sample {total_created}")
             # Create volumes
-            sample_id   = f"{dataset_type}_fill{SPHERES_FILL}_r{MEAN_RADIUS}_idx{created}_{n}"
+            sample_id   = f"{seed}_{dataset_type}_fill{SPHERES_FILL}_r{MEAN_RADIUS}_idx{created}_{n}"
             seed_n      = zlib.crc32(sample_id.encode("utf-8"))
             print(f"-->Filling {SPHERES_FILL*100}% with Sphere, Mean Radius {MEAN_RADIUS} ({n}). Seed: ", seed_n)
 
