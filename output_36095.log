@@ -1,0 +1,93 @@
+Initializing Neural Network Models...
+Total Samples: 30 | Dividing into 30 chunks (~1 samples/job).
+-> Setting up sample: Sample_00008 (Chunk 000)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00023 (Chunk 001)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00027 (Chunk 002)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00052 (Chunk 003)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00066 (Chunk 004)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00068 (Chunk 005)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00075 (Chunk 006)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00113 (Chunk 007)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00114 (Chunk 008)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00131 (Chunk 009)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00184 (Chunk 010)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00200 (Chunk 011)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00203 (Chunk 012)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00208 (Chunk 013)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00216 (Chunk 014)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00251 (Chunk 015)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00254 (Chunk 016)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00262 (Chunk 017)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00267 (Chunk 018)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00290 (Chunk 019)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00292 (Chunk 020)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00316 (Chunk 021)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00377 (Chunk 022)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00382 (Chunk 023)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00435 (Chunk 024)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00454 (Chunk 025)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00475 (Chunk 026)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00484 (Chunk 027)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00489 (Chunk 028)
+  -> Calculating pressure drop
+  -> Creating prediction
+-> Setting up sample: Sample_00496 (Chunk 029)
+  -> Calculating pressure drop
+  -> Creating prediction
+Setup complete! Master submission script ready at: ../TestSpeedUp_Simulations_OOD/IC_Doddington_120_120_120/submit_all_jobs.sh

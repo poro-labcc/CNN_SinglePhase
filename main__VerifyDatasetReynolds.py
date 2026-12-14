@@ -129,12 +129,9 @@ def plot_reynolds_boxplot(datasets_dict: dict,
     data_list   = [all_means, all_maxs, all_pcts]
     colors      = ['#1f77b4', '#d62728', '#2ca02c'] 
 
-    formatted_labels = [str(label).replace(" ", "\n") for label in labels]
-    
     for i, ax in enumerate(axes):
         # Create boxplot with academic styling
-        
-        bplot = ax.boxplot(data_list[i], tick_labels=formatted_labels, patch_artist=True, 
+        bplot = ax.boxplot(data_list[i], tick_labels=labels, patch_artist=True, 
                            showfliers=False, widths=0.5, zorder=2)
         
         # Style boxes, medians, and whiskers
@@ -174,10 +171,18 @@ def plot_reynolds_boxplot(datasets_dict: dict,
 # ==========================================
 # Exemplo de Execução
 # ==========================================
- 
+
 datasets = {
-    "Spherical Pores":   "../NN_Datasets_Grad/Train_Silveira_SphPore_SAug_DNorm.h5",
-    "Spherical Grains":  "../NN_Datasets_Grad/Train_Silveira_SphGrain_SAug_DNorm.h5",
+    "Spherical Pores":  "../NN_Datasets_Grad/Train_SphPore_SAug_DNorm.h5",
+    "Spherical Grains": "../NN_Datasets_Grad/Train_SphGrain_SAug_DNorm.h5",
+}
+
+plot_reynolds_boxplot(datasets_dict=datasets, 
+                      batch_size=12, 
+                      save_path="Local_Reynolds_Synthetic.png")
+
+
+datasets = {
     "Leopard":           "../NN_Datasets_Grad/Train_Oliveira_Leopard_SAug_DNorm.h5",
     "Castle Gate":       "../NN_Datasets_Grad/Train_Oliveira_CastleGate_SAug_DNorm.h5",
     "Berea Upper Gray":  "../NN_Datasets_Grad/Train_Oliveira_BereaUpperGray_SAug_DNorm.h5",
@@ -186,7 +191,6 @@ datasets = {
     "Berea":             "../NN_Datasets_Grad/Train_Oliveira_Berea_SAug_DNorm.h5",
     "Bentheimer":        "../NN_Datasets_Grad/Train_Oliveira_Bentheimer_SAug_DNorm.h5",
 }
-
 plot_reynolds_boxplot(datasets_dict=datasets, 
                       batch_size=12, 
-                      save_path="Local_Reynolds.png")
+                      save_path="Local_Reynolds_Rocks.png")
